@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let barang = [
+            {nama:"Laptop", harga: 4000000},
+            {nama:"Keyboard", harga: 200000},
+            {nama:"Mouse", harga: 30000},
+            {nama:"Monitor", harga: 1500000},
+            {nama:"Printer", harga: 800000}
+        ];
+        let hasil=barang.map((item)=>{
+            return`
+                <h2>${item.nama}</h2>
+                <p>Harga: ${item.harga}</p>
+            `;
+        });
+        document.write(hasil);
+    </script>
+</body>
+</html>

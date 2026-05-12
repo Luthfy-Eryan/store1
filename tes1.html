@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body id="body">
+    <div class="container">
+        <div class="saldo" id="saldo"></div>
+    </div>
+
+    <script>
+        let saldo = 1000000;
+
+        function formatRupiah(amount) {
+            return new Intl.NumberFormat("id-ID", {
+                style: "currency",
+                currency: "IDR",
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0,
+            }).format(amount);
+        }
+
+        document.getElementById("saldo").innerText = `Saldo: ${formatRupiah(saldo)}`;
+        const products = [
+    { name: "Laptop Gaming", description: "Intel i7, RTX 3060, 16GB RAM", price: 750000, image: "laptop.jpg" },
+    { name: "Headphone BT", description: "Noise cancelling, 40 jam baterai", price: 250000, image: "headphone.jpg" },
+    { name: "Mechanical KB", description: "Tenkeyless, Cherry MX Red", price: 150000, image: "keyboard.jpg" },
+    { name: "Mouse Gaming", description: "16000 DPI, RGB, kabel braided", price: 80000, image: "mouse.jpg" },
+];
+
+        card.innerHTML = products
+            .map((product, index) => {
+                return `
+                <div class="card">
+                <img src="${product.image}">
+                <div class="card-body">
+                <h2>${product.name}</h2>
+                <p>${product.description}</p>
+                <h3 style="color: red">${formatRupiah(product.price)}</h3>
+                <button class="btn-primary beli" data-index="${index}">Beli</button>
+            </div>
+        </div>
+        `;
+            })
+
+        const beli = document.querySelectorAll(".beli");
+        beli.forEach((button) => {
+            button.addEventListener("click", () => {
+                const index = button.getAttribute("data-index");
+                const product = products[index];
+                if (saldo >= product.price) {
+                    saldo -= product.price;
+                    document.getElementById("saldo").innerText = `Saldo: ${formatRupiah(saldo)}`;
+                    alert(`Anda membeli ${product.name} seharga ${formatRupiah(product.price)}. Sisa saldo: ${formatRupiah(saldo)}`);
+                } else {
+                    alert("Saldo tidak cukup untuk membeli produk ini.");
+                }
+            });
+        });
+    </script>
+</body>
+</html>

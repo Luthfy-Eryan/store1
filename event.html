@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body id="body">
+    <p id="paragraf">Monyet Ijo Banyumas</p>
+    <button onclick="berubah()">uget uget boyolali</button>
+    <button onclick="berubah1()">basah basah</button>
+    <p onmouseenter="berubah()" onmouseleave="berubah1()">Saya akan lawan</p>
+    <script>
+        body = document.getElementById("body")
+        berubah=()=>{
+            body.style.fontSize="50px";
+            body.style.backgroundColor="cyan";
+        }
+        berubah1=()=>{
+            body.style.fontSize="50px";
+            body.style.backgroundColor="green";
+        }
+       
+    </script>
+</body>
+</html>
